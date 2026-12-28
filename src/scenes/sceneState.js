@@ -15,8 +15,15 @@ export const VIEWS = {
   mural: { pos: [-1.1, 1.5, 0.75], target: [3.5, 1.55, -1.3], yaw: 0.3, pitch: 0.1 },
 }
 
+// Encuadres propios para pantallas verticales.
+export const PORTRAIT = {
+  salon: { pos: [0.05, 1.42, 4.25], target: [-0.85, 1.04, -2.2] },
+  mesa: { pos: [0.07, 1.62, 3.25], target: [0.09, 0.77, 2.32] },
+  barra: { pos: [0.85, 1.55, -0.9], target: [0.55, 1.3, -5.0] },
+}
+
 export const HOTSPOTS = [
-  { id: 'muro', label: 'Muro verde', position: [-3.2, 1.75, -3.9], view: 'muro' },
+  { id: 'muro', label: 'Muro verde', position: [-3.2, 1.75, -4.6], view: 'muro' },
   { id: 'taza', label: 'Taza de café', position: [-0.1, 0.94, 2.36], view: 'mesa' },
   { id: 'mesa', label: 'Mesa', position: [0.36, 0.92, 2.1], view: 'mesa' },
 ]

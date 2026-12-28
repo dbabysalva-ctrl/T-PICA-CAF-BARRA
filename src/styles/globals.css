@@ -57,7 +57,7 @@
   .site-header { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; padding-inline: clamp(18px, 3vw, 40px); color: var(--color-cream); transition: background-color .3s; background: linear-gradient(rgba(25, 15, 10, .72), transparent); }
   .site-header.is-solid { background: var(--color-espresso); }
   .logo-type { font-weight: 500; letter-spacing: .1em; font-size: .98rem; white-space: nowrap; }
-  .logo-type i { font-style: normal; color: var(--color-amber); font-size: .7em; vertical-align: .12em; }
+  .logo-type i { font-style: normal; color: var(--color-amber); font-size: 1.15em; line-height: 0; }
   .nav-link { padding-block: 12px; border-bottom: 1.5px solid transparent; transition: border-color .2s; white-space: nowrap; }
   .nav-link:hover { border-color: var(--color-amber); }
   .burger { display: grid; gap: 7px; place-content: center; width: 48px; height: 48px; margin-right: -10px; }
@@ -197,6 +197,13 @@
     .daynight { min-width: 0; padding-inline: 10px; gap: 7px; }
     .hotspot-panel { inset: auto 12px 84px; width: auto; translate: none; max-height: 52%; padding: 18px 20px; }
     .hotspots-inline { inset: auto 12px 24px; }
+  }
+  @media (max-width: 639px) {
+    .featured { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+    .feature { gap: 4px; }
+    .feature > span:nth-child(2) { flex-direction: column; gap: 2px; }
+    .hero-poster { object-position: 34% 60%; }
+    .hotspots-inline { right: 82px; }
   }
   @media (max-width: 400px) {
     .segmented button { padding-inline: 9px; }

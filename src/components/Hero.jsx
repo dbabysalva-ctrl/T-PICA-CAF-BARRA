@@ -103,7 +103,7 @@ export default function Hero({ onOpenMenu, onOpenProduct, paused }) {
       {webgl && ready && <HotspotButtons els={hotspotEls} active={spot} onSelect={selectSpot} />}
       {webgl && exploring && !spot && (
         <div className="explore-hint">
-          <p>Arrastra para mirar. Toca un punto ámbar para conocer más.</p>
+          <p>Arrastra para mirar y toca los puntos ámbar.</p>
           <button type="button" className="btn-text" onClick={back}>Volver al inicio</button>
         </div>
       )}

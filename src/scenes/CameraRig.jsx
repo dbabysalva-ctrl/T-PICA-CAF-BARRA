@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import gsap from 'gsap'
 import * as THREE from 'three'
-import { HOTSPOTS, sceneState, VIEWS } from './sceneState.js'
+import { HOTSPOTS, PORTRAIT, sceneState, VIEWS } from './sceneState.js'
 
 const pos = new THREE.Vector3()
 const target = new THREE.Vector3()
@@ -17,9 +17,10 @@ export default function CameraRig({ view, layout, hotspotEls }) {
   const rig = useRef(null)
   const look = useRef({ yaw: 0, pitch: 0, cy: 0, cp: 0, mx: 0, my: 0, drag: null })
   const portrait = size.width / size.height < 0.85
+  const framing = (portrait && PORTRAIT[view]) || VIEWS[view]
 
   if (!rig.current) {
-    const v = VIEWS.salon
+    const v = framing
     rig.current = { px: v.pos[0], py: v.pos[1], pz: v.pos[2], tx: v.target[0], ty: v.target[1], tz: v.target[2], sx: 0, sy: 0 }
   }
 
@@ -28,7 +29,7 @@ export default function CameraRig({ view, layout, hotspotEls }) {
   }, [invalidate])
 
   useEffect(() => {
-    const v = VIEWS[view]
+    const v = framing
     look.current.yaw = look.current.pitch = 0
     const tween = gsap.to(rig.current, {
       px: v.pos[0], py: v.pos[1], pz: v.pos[2], tx: v.target[0], ty: v.target[1], tz: v.target[2],
@@ -36,7 +37,7 @@ export default function CameraRig({ view, layout, hotspotEls }) {
     })
     invalidate()
     return () => tween.kill()
-  }, [view, invalidate])
+  }, [framing, invalidate])
 
   useEffect(() => {
     // Desplaza el encuadre para que la interfaz no tape la taza
@@ -99,7 +100,7 @@ export default function CameraRig({ view, layout, hotspotEls }) {
     }
     camera.position.copy(pos)
     camera.lookAt(target)
-    camera.fov = portrait ? 60 : 47
+    camera.fov = portrait ? 62 : 47
     camera.setViewOffset(size.width, size.height, -r.sx * size.width, -r.sy * size.height, size.width, size.height)
     camera.updateMatrixWorld()
 

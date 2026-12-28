@@ -1,5 +1,5 @@
 const SHOTS = [
-  ['muro', 'Muro verde', 'Follaje de piso a techo junto al sofá corrido. El rincón para trabajar o alargar la tarde.', 'wide'],
+  ['muro', 'Muro verde', 'Follaje denso sobre el sofá corrido. El rincón para trabajar o alargar la tarde.', 'wide'],
   ['barra', 'La barra', 'Madera acanalada, máquina de espresso y métodos a la vista.', ''],
   ['mesa', 'Las mesas', 'Tableros de madera y sillas negras, pensadas para dos y fáciles de juntar.', ''],
   ['mural', 'El mural', 'Un muro cálido que cuenta el camino del cafetal a la taza.', 'wide'],
